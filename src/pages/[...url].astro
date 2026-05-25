@@ -1,0 +1,22 @@
+---
+import Default from "../layouts/Default.astro";
+import Hero from "../components/blocks/Hero.astro";
+import SampleBlock from "../components/blocks/SampleBlock.astro";
+import '../scss/app.scss';
+
+const route = Astro.locals.route;
+if (!route) {
+    return Astro.rewrite('/404');
+}
+---
+
+
+<Default title={route.title}>
+    {route.blocks?.map(block => {
+        switch (block.component) {
+            case 'Hero':       return <Hero html={block.html} />;
+            case 'SampleBlock': return <SampleBlock html={block.html} />;
+            default:           return null;
+        }
+    })}
+</Default>

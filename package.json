@@ -12,6 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.3.7"
+    "@astrojs/node": "^10.1.1",
+    "astro": "^6.3.7",
+    "atlas-mysql": "^2.1.0",
+    "hono": "^4.12.22",
+    "mysql2": "^3.22.3",
+    "sass": "^1.100.0"
   }
 }

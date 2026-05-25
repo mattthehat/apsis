@@ -1,0 +1,10 @@
+---
+
+type Props = {
+    html: string | null;
+};
+const { html } = Astro.props;
+---
+
+<div>SampleBlock</div>
+{html && <Fragment set:html={html} />}

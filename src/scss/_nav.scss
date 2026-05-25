@@ -1,0 +1,38 @@
+.nav {
+    background-color: var(--secondary);
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        height: 4rem;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+    }
+
+    &__list {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    &__link {
+        color: var(--body-bg);
+        font-size: 0.9rem;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+
+    &__item--active &__link {
+        opacity: 0.7;
+    }
+}

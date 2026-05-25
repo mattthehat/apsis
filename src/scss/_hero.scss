@@ -1,0 +1,14 @@
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background-color: var(--primary);
+
+    &__inner {
+        color: #fff;
+        max-width: var(--max-width);
+        margin: 0 auto;
+    }
+}

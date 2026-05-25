@@ -1,43 +1,70 @@
-# Astro Starter Kit: Minimal
+# Apsis
+
+A database-driven CMS built on [Astro](https://astro.build) with SSR, MySQL, and a block-based page composition system.
+
+## Stack
+
+- **Astro** — SSR framework
+- **MySQL** — via `atlas-mysql`
+- **Hono** — middleware layer
+- **SCSS** — global styles with BEM
+
+## Getting started
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Copy `.env.example` to `.env` and fill in your database credentials:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```env
+DB_HOST=
+DB_USER=
+DB_PASS=
+DB_NAME=
+DB_PORT=3306
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+```sh
+npm run dev
+```
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Project structure
 
-Any static assets, like images, can be placed in the `public/` directory.
+```
+src/
+├── components/
+│   ├── blocks/       # Page blocks (Hero, etc.)
+│   └── layout/       # Layout components (MainNav, etc.)
+├── layouts/          # Page layouts
+├── lib/
+│   ├── config.ts     # App config
+│   ├── db.ts         # MySQL ORM instance
+│   └── router.ts     # Route + block resolution
+├── middleware.ts      # Resolves route from DB on each request
+├── pages/
+│   ├── [...url].astro # Catch-all route renderer
+│   └── 404.astro
+└── scss/             # Global SCSS (BEM)
+```
 
-## 🧞 Commands
+## How routing works
 
-All commands are run from the root of the project, from a terminal:
+Routes and their blocks are stored in MySQL. On each request, `middleware.ts` resolves the current path to a route record and attaches it to `Astro.locals`. The catch-all page then renders the route's blocks in order using a switch statement.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Adding a block
 
-## 👀 Want to learn more?
+1. Create `src/components/blocks/MyBlock.astro`
+2. Add a `case` for it in `src/pages/[...url].astro`
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Blocks receive `html: string | null` as a prop. Blocks that own their HTML render it internally; blocks that don't can render it after their own markup via `<Fragment set:html={html} />`.
+
+Client-side blocks wrap a framework component (React, etc.) inside the Astro wrapper — only blocks that are actually rendered on a page ship their JS to the client.
+
+## Commands
+
+| Command           | Action                       |
+| :---------------- | :--------------------------- |
+| `npm run dev`     | Start dev server at `localhost:4321` |
+| `npm run build`   | Build for production         |
+| `npm run preview` | Preview the production build |

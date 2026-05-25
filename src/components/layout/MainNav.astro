@@ -1,0 +1,47 @@
+---
+
+import orm from '../../lib/db';
+import config from '../../lib/config';
+import Logo from '../../assets/logo.svg';
+
+type NavData = {
+    id: number;
+    parentId: number | null;
+    slug: string;
+    title: string;
+}
+
+const data = await orm.getData<NavData>({
+    table: 'routes',
+    idField: 'id',
+    fields: {
+        id: 'id',
+        parentId: 'parent_id',
+        slug: 'slug',
+        title: 'title',
+    },
+    where: ['show_in_nav = 1', 'status = "published"', 'parent_id IS NULL'],
+});
+
+const baseUrl = Astro.url.origin
+const currentPath = Astro.url.pathname;
+
+console.log('current', currentPath);
+
+---
+
+
+<header class="nav">
+    <nav class="nav__inner">
+        <a class="nav__logo" href="/">
+            <Logo />
+        </a>
+        <ul class="nav__list">
+            {data.rows.map(item => (
+                <li class={`nav__item${currentPath === item.slug ? ' nav__item--active' : ''}`}>
+                    <a class="nav__link" href={`${baseUrl}${item.slug}`}>{item.title}</a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+</header>

@@ -1,0 +1,19 @@
+:root {
+    --primary: #0070f3;
+    --primary-dark: #005bb5;
+    --primary-light: #3291ff;
+    --secondary: #8b6982;
+    --secondary-dark: #5a4368;
+    --secondary-light: #c77dff;
+    --body-bg: #ffffff;
+    --text-color: #000000;
+    // Sizing
+    --max-width: 1200px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --body-bg: #000000;
+        --text-color: #ffffff;
+    }
+}
