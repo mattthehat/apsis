@@ -26,14 +26,13 @@ const data = await orm.getData<NavData>({
 const baseUrl = Astro.url.origin
 const currentPath = Astro.url.pathname;
 
-console.log('current', currentPath);
 
 ---
 
 
 <header class="nav">
     <nav class="nav__inner">
-        <a class="nav__logo" href="/">
+        <a class="nav__logo" href="/" title={config.appName}>
             <Logo />
         </a>
         <ul class="nav__list">

@@ -22,6 +22,7 @@ export type Route = {
     showInMenu: boolean;
     slug: string;
     title: string;
+    description: string | null;
     status: 'published' | 'draft';
     layout: string;
     secure: boolean;
